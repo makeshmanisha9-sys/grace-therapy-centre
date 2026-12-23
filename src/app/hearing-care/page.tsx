@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -19,17 +20,55 @@ import {
   MapPin,
   Mail,
 } from "lucide-react";
-import { BRAND } from "@/lib/constants";
+import { BRAND, SERVICES } from "@/lib/constants";
+import { getBreadcrumbSchema, getServiceSchema } from "@/lib/seo";
 
-export const metadata = {
-  title: "Hearing Care & Audiometric Evaluation | Grace Multi-Therapy & Hearing Care Centre",
+export const metadata: Metadata = {
+  title: "Hearing Care & Audiometric Evaluation in Chennai | Grace Multi-Therapy & Hearing Care Centre",
   description:
-    "Comprehensive audiometric evaluation, Pure Tone Audiometry (PTA), hearing screening, and hearing aid consultation, fitting, and support at Grace Multi-Therapy & Hearing Care Centre in Sholinganallur, Chennai.",
+    "Hearing test, Pure Tone Audiometry (PTA), hearing screening, and hearing aid consultation, selection, fitting, and support at Grace Multi-Therapy & Hearing Care Centre in Sholinganallur, Chennai.",
+  alternates: {
+    canonical: "/hearing-care",
+  },
+  openGraph: {
+    title: "Hearing Care & Audiometric Evaluation in Chennai | Grace Multi-Therapy & Hearing Care Centre",
+    description:
+      "Hear Better. Connect Better. Live Better. Audiometric evaluation, hearing screening, and hearing aid consultation in Sholinganallur, Chennai.",
+    url: "/hearing-care",
+    images: [
+      {
+        url: "/images/hearing-care.jpg",
+        width: 1200,
+        height: 800,
+        alt: "Audiometric hearing evaluation at Grace Multi-Therapy & Hearing Care Centre in Sholinganallur, Chennai",
+      },
+    ],
+    type: "website",
+  },
 };
 
 export default function HearingCarePage() {
+  const hearingService = SERVICES.find((s) => s.slug === "hearing-care");
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Hearing Care", path: "/hearing-care" },
+  ]);
+  const serviceSchema = hearingService
+    ? getServiceSchema(hearingService, "/hearing-care")
+    : null;
+
   return (
     <div className="py-10 sm:py-16 space-y-16 sm:space-y-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {serviceSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        />
+      )}
       {/* =========================================================================
           1. HERO SECTION — PREMIUM HEARING CARE EDITORIAL SPLIT
           ========================================================================= */}

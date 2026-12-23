@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -28,6 +29,26 @@ import { BRAND, SERVICES } from "@/lib/constants";
 import ServiceCard from "@/components/ServiceCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import MapEmbed from "@/components/MapEmbed";
+import { FAQ_DATA } from "@/lib/faq";
+import { getFaqSchema } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title:
+    "Grace Multi-Therapy & Hearing Care Centre | Speech, Occupational & Hearing Care in Sholinganallur, Chennai",
+  description:
+    "Trusted child development and multitherapy centre in Sholinganallur, Chennai. Offering speech therapy, occupational therapy, behavioural therapy, special education, early intervention, paediatric rehabilitation, physiotherapy, and hearing care.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title:
+      "Grace Multi-Therapy & Hearing Care Centre | Sholinganallur, Chennai",
+    description:
+      "Experience, Compassion and Care — Speech therapy, occupational therapy, behavioural therapy, special education, early intervention, and hearing care in Sholinganallur, Chennai.",
+    url: "/",
+    type: "website",
+  },
+};
 
 const SNAPSHOT_ICONS: Record<string, React.ElementType> = {
   "hearing-care": Ear,
@@ -50,9 +71,14 @@ export default function HomePage() {
 
   // Core clinical services for detailed cards section
   const detailedServices = SERVICES.filter((s) => s.slug !== "teletherapy");
+  const faqSchema = getFaqSchema(FAQ_DATA);
 
   return (
     <div className="space-y-16 sm:space-y-24 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* =========================================================================
           1. HERO SECTION & IMMEDIATE FIRST-VIEWPORT SERVICE SNAPSHOT
           ========================================================================= */}

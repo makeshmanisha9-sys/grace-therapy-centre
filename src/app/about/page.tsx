@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,16 +18,36 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 import { BRAND } from "@/lib/constants";
+import { getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: `About Us | ${BRAND.name}`,
   description:
     "Learn about Grace Multi-Therapy & Hearing Care Centre in Sholinganallur, Chennai. Built on a clinical foundation of over 25 years of professional experience in Speech-Language Pathology and Paediatric Rehabilitation.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: `About Us | ${BRAND.name}`,
+    description:
+      "Over 25 years of clinical foundation in Speech-Language Pathology and Paediatric Rehabilitation in Sholinganallur, Chennai.",
+    url: "/about",
+    type: "website",
+  },
 };
 
 export default function AboutPage() {
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+  ]);
+
   return (
     <div className="py-10 sm:py-16 space-y-16 sm:space-y-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* =========================================================================
           1. HEADER BANNER
           ========================================================================= */}

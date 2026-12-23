@@ -1,12 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, ShieldCheck, ArrowLeft } from "lucide-react";
 import { BRAND } from "@/lib/constants";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: `Privacy Policy (Draft) | ${BRAND.name}`,
   description:
     `Editable draft privacy policy outlining data collection, appointment handling, and contact confidentiality for ${BRAND.name}.`,
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

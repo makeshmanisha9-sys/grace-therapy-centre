@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -16,16 +17,35 @@ import {
   Phone,
 } from "lucide-react";
 import { BRAND } from "@/lib/constants";
+import { getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: `Teletherapy Consultations | ${BRAND.name}`,
   description:
     `Learn how Teletherapy works at ${BRAND.name}. Remote speech therapy, developmental parent coaching, technology checklist, and secure video consultations.`,
+  alternates: {
+    canonical: "/teletherapy",
+  },
+  openGraph: {
+    title: `Teletherapy Consultations | ${BRAND.name}`,
+    description: `Remote speech therapy and parent coaching consultations from ${BRAND.name} in Chennai.`,
+    url: "/teletherapy",
+    type: "website",
+  },
 };
 
 export default function TeletherapyPage() {
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Teletherapy", path: "/teletherapy" },
+  ]);
+
   return (
     <div className="py-12 sm:py-16 space-y-16 sm:space-y-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Editorial Hero */}
       <section className="bg-white rounded-3xl border border-ivory-border p-8 sm:p-12 shadow-card">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

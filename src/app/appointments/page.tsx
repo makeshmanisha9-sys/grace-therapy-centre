@@ -1,17 +1,37 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import AppointmentForm from "@/components/AppointmentForm";
 import { BRAND } from "@/lib/constants";
+import { getBreadcrumbSchema } from "@/lib/seo";
 import { Calendar, Phone, Clock, MapPin, ShieldCheck, HelpCircle } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: `Book an Appointment | ${BRAND.name}`,
   description:
-    `Schedule an initial evaluation or therapy session at ${BRAND.name} in Sholinganallur, Chennai.`,
+    `Schedule an initial evaluation, speech therapy, occupational therapy, or hearing assessment at ${BRAND.name} in Sholinganallur, Chennai.`,
+  alternates: {
+    canonical: "/appointments",
+  },
+  openGraph: {
+    title: `Book an Appointment | ${BRAND.name}`,
+    description: `Request an appointment or clinical screening at ${BRAND.name} in Sholinganallur, Chennai.`,
+    url: "/appointments",
+    type: "website",
+  },
 };
 
 export default function AppointmentsPage() {
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Book an Appointment", path: "/appointments" },
+  ]);
+
   return (
     <div className="py-12 sm:py-16 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Top Banner */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-gold-700 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">

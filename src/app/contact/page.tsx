@@ -1,7 +1,9 @@
 import React from "react";
+import type { Metadata } from "next";
 import { BRAND } from "@/lib/constants";
 import ContactForm from "@/components/ContactForm";
 import MapEmbed from "@/components/MapEmbed";
+import { getBreadcrumbSchema } from "@/lib/seo";
 import {
   Phone,
   Mail,
@@ -12,15 +14,33 @@ import {
   Navigation,
 } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: `Contact Us & Clinic Directions | ${BRAND.name}`,
   description:
-    `Get in touch with ${BRAND.name}. Located at ${BRAND.address}. Phone: ${BRAND.phoneClean}.`,
+    `Contact ${BRAND.name} at ${BRAND.address}. Phone: ${BRAND.phone}. Speech therapy, occupational therapy, behavioural therapy, and hearing care in Sholinganallur, Chennai.`,
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: `Contact Us & Clinic Directions | ${BRAND.name}`,
+    description: `Located at ${BRAND.address}. Call ${BRAND.phone} or submit an enquiry online.`,
+    url: "/contact",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+
   return (
     <div className="py-12 sm:py-16 space-y-16 sm:space-y-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs font-bold uppercase tracking-widest text-gold-700 bg-gold-50 px-3.5 py-1 rounded-full border border-gold-200">

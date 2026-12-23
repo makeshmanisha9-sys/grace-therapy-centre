@@ -1,22 +1,42 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES, BRAND } from "@/lib/constants";
 import ServiceCard from "@/components/ServiceCard";
 import { ArrowRight, Calendar, ShieldCheck, Heart, Sparkles, Ear } from "lucide-react";
+import { getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata = {
-  title: `Our Services | ${BRAND.name}`,
+export const metadata: Metadata = {
+  title: `Our Services | Multidisciplinary Therapy & Hearing Care in Sholinganallur, Chennai`,
   description:
-    `Explore our multidisciplinary therapy disciplines and clinical programmes at ${BRAND.name}: Speech and Language Therapy, Occupational Therapy, Behavioural Therapy, Special Education, Physiotherapy, Early Intervention, Group Therapy, Adult Rehabilitation, Parent Workshops, and Hearing Care in Sholinganallur, Chennai.`,
+    `Explore clinical therapy and hearing services at ${BRAND.name} in Sholinganallur, Chennai: Speech and Language Therapy, Occupational Therapy, Behavioural Therapy, Special Education, Physiotherapy, Early Intervention, Group Therapy, Adult Rehabilitation, Parent Workshops, and Hearing Care.`,
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: `Our Services | ${BRAND.name}`,
+    description:
+      "Speech Therapy, Occupational Therapy, Behavioural Therapy, Special Education, Physiotherapy, Early Intervention, Adult Rehabilitation, and Hearing Care in Sholinganallur, Chennai.",
+    url: "/services",
+    type: "website",
+  },
 };
 
 export default function ServicesPage() {
   // Primary core disciplines (excluding Teletherapy from the primary snapshot/listing)
   const coreServices = SERVICES.filter((s) => s.isPrimaryService && s.slug !== "teletherapy");
   const additionalServices = SERVICES.filter((s) => !s.isPrimaryService && s.slug !== "teletherapy");
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Our Services", path: "/services" },
+  ]);
 
   return (
     <div className="py-10 sm:py-16 space-y-16 sm:space-y-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4">

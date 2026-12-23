@@ -1,12 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   SERVICES,
   BRAND,
-  ServiceInfo,
 } from "@/lib/constants";
+import { getBreadcrumbSchema, getServiceSchema } from "@/lib/seo";
 import {
   Calendar,
   CheckCircle2,
@@ -50,15 +51,35 @@ export async function generateStaticParams() {
   return params;
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const service = SERVICES.find(
     (s) => s.slug === params.slug || s.aliases?.includes(params.slug)
   );
   if (!service) return { title: "Service Not Found" };
 
+  const canonicalPath =
+    service.slug === "hearing-care" ? "/hearing-care" : `/services/${service.slug}`;
+
   return {
-    title: `${service.name} | ${BRAND.name}`,
-    description: service.shortDescription,
+    title: `${service.name} in Sholinganallur, Chennai`,
+    description: `${service.shortDescription} Offered at ${BRAND.name}, Sholinganallur, Chennai.`,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${service.name} in Sholinganallur, Chennai | ${BRAND.name}`,
+      description: service.shortDescription,
+      url: canonicalPath,
+      images: [
+        {
+          url: service.imageUrl,
+          width: 1200,
+          height: 800,
+          alt: `${service.name} at ${BRAND.name} in Sholinganallur, Chennai`,
+        },
+      ],
+      type: "website",
+    },
   };
 }
 
@@ -76,9 +97,24 @@ export default function ServiceDetailPage({
   }
 
   const IconComponent = ICON_MAP[service.iconName] || MessageCircle;
+  const servicePath = `/services/${service.slug}`;
+  const serviceSchema = getServiceSchema(service, servicePath);
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Our Services", path: "/services" },
+    { name: service.name, path: servicePath },
+  ]);
 
   return (
     <div className="py-10 sm:py-16 space-y-14 sm:space-y-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Editorial Header with Service Photography */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-ivory-border p-6 sm:p-12 shadow-card overflow-hidden">
